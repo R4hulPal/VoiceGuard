@@ -1,0 +1,11 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+node_modules/
+dist/
+.env
+backend/app/voiceguard.db
+backend/app/model_weights/*.joblib
+backend/app/uploads/*
+!backend/app/uploads/.gitkeep
