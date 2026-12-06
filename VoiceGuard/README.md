@@ -1,50 +1,152 @@
-# VoiceGuard — Complete Prototype
+# 🎙️ VoiceGuard – AI-Based Voice Clone Detection System
 
-This is a local upload-based prototype. It is **not live-call detection** and it does not include a pre-trained detector or dataset. Add labelled audio to `dataset/real` and `dataset/fake`, train the baseline, then analyse recordings. The model score is not proof of authenticity.
+VoiceGuard is an AI-based audio detection project designed to analyze uploaded audio files and classify them as **Real (Genuine)** or **Fake (AI-Generated / Synthetic)**.
 
-## Requirements
-Python 3.10/3.11, Node.js 20 LTS, VS Code.
+The project aims to demonstrate how machine learning and audio feature extraction can help identify potentially synthetic voices.
 
-## Windows setup
-### Backend (Terminal 1)
-```powershell
+## 🚀 Features
+
+- Upload audio files for analysis.
+- Detect real and AI-generated audio.
+- Extract audio features for machine learning.
+- Display prediction results through a web interface.
+- Store and view previous detection history.
+- REST API integration using FastAPI.
+
+## 🛠️ Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Python | Machine Learning and backend development |
+| React.js | Frontend user interface |
+| FastAPI | Backend REST API |
+| Scikit-learn | Machine Learning model |
+| Librosa | Audio processing and feature extraction |
+| NumPy | Numerical computations |
+| SQLite | Detection history storage |
+| Vite | Frontend development environment |
+
+## ⚙️ Project Workflow
+
+1. User uploads an audio file.
+2. Backend receives the uploaded audio.
+3. Audio preprocessing and feature extraction are performed.
+4. Extracted features are passed to the trained machine learning model.
+5. The model predicts whether the audio is Real or Fake.
+6. Results are displayed on the frontend.
+
+## 📁 Project Structure
+
+```text
+VoiceGuard/
+│
+├── backend/
+│   ├── app/
+│   │   ├── routes/
+│   │   ├── services/
+│   │   ├── main.py
+│   │   ├── database.py
+│   │   └── config.py
+│   └── requirements.txt
+│
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── App.jsx
+│   │   └── styles.css
+│   └── package.json
+│
+├── dataset/
+│   ├── real/
+│   └── fake/
+│
+├── ml_model/
+│   ├── features.py
+│   └── train.py
+│
+├── documentation/
+└── README.md
+```
+
+## 💻 Installation and Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/R4hulPal/VoiceGuard.git
+cd VoiceGuard/VoiceGuard
+```
+
+### 2. Backend Setup
+
+```bash
 cd backend
-py -3.11 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-uvicorn app.main:app --reload
+python -m venv .venv
 ```
-If activation is blocked:
-```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-.\.venv\Scripts\Activate.ps1
-```
-API docs: http://127.0.0.1:8000/docs
 
-### Frontend (Terminal 2, project root)
+Activate virtual environment:
+
+**Windows PowerShell:**
+
 ```powershell
-cd frontend
+.venv\Scripts\Activate.ps1
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Start backend:
+
+```bash
+python -m uvicorn app.main:app --reload
+```
+
+Backend URL: http://127.0.0.1:8000
+
+API Documentation: http://127.0.0.1:8000/docs
+
+### 3. Frontend Setup
+
+Open another terminal:
+
+```bash
+cd VoiceGuard/frontend
 npm install
 npm run dev
 ```
-Open the Vite URL, normally http://localhost:5173.
 
-## Train the model
-Put permitted, correctly labelled recordings in:
-- `dataset/real/` — genuine human speech
-- `dataset/fake/` — AI-generated / spoofed speech
+Frontend URL: http://localhost:5173
 
-Aim for at least 30–50 diverse clips per class for an initial experiment. The script requires at least 5 readable clips in each class.
+## 🧪 Dataset
 
-From the project root, with the backend virtual environment active:
-```powershell
-python -m ml_model.train --data-dir dataset --output backend/app/model_weights/voiceguard_baseline.joblib
-```
-The script reports metrics on a held-out random split. Keep speakers and generation sources separate between train/test where possible; otherwise results may be overoptimistic. Do not claim a fixed accuracy.
+The project uses two categories of audio samples:
 
-## Troubleshooting
-- `py` not found: install Python and enable Add Python to PATH.
-- `npm` not found: install Node.js LTS and reopen VS Code.
-- Decode error: convert audio to mono WAV and retry.
-- Model not ready: add labelled audio and run training.
+- **Real:** Genuine human voice recordings.
+- **Fake:** AI-generated or synthetic voice samples.
+
+The included audio samples are intended for project testing and demonstration.
+
+## 🎯 Project Objective
+
+The main objective of VoiceGuard is to explore machine learning techniques for identifying synthetic voice recordings and understanding audio-based spoof detection.
+
+## ⚠️ Limitations
+
+- Detection performance depends on the quality and diversity of training data.
+- Unseen AI voice generators and audio conditions may affect predictions.
+- The prediction should not be treated as definitive proof of audio authenticity.
+- This is an educational prototype, not a production-grade forensic system.
+
+## 👨‍💻 Developer
+
+**Rahul Pal**
+
+B.Tech Computer Science and Engineering  
+GitHub: [R4hulPal](https://github.com/R4hulPal)
+
+---
+
+⭐ If you find this project interesting, consider giving it a star!
